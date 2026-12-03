@@ -1877,6 +1877,13 @@ pub struct ResponseError {
 pub struct IncompleteDetails {
     /// The reason why the response is incomplete.
     pub reason: String,
+    /// The provider's refusal category, when a safety check declined the response
+    /// (sent by LiteLLM for Anthropic's `stop_details.category`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub category: Option<String>,
+    /// The provider's explanation of a refusal, when it gives one.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub explanation: Option<String>,
 }
 
 #[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
