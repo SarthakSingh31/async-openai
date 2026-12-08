@@ -9,6 +9,8 @@ use crate::types::responses::{
 #[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
 #[serde(tag = "type")]
 pub enum ResponseStreamEvent {
+    #[serde(rename = "response.compaction.compacting")]
+    CompactionCompacting(ResponseCompactionCompactingEvent),
     /// Emitted when there is a partial audio response.
     #[serde(rename = "response.audio.delta")]
     ResponseAudioDelta(ResponseAudioDeltaEvent),
@@ -188,7 +190,7 @@ pub enum ResponseStreamEvent {
 }
 
 /// Emitted when there is a partial audio response.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct ResponseAudioDeltaEvent {
     /// A sequence number for this chunk of the stream response.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -198,7 +200,7 @@ pub struct ResponseAudioDeltaEvent {
 }
 
 /// Emitted when the audio response is complete.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct ResponseAudioDoneEvent {
     /// The sequence number of the delta.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -208,7 +210,7 @@ pub struct ResponseAudioDoneEvent {
 }
 
 /// Emitted when there is a partial transcript of audio.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct ResponseAudioTranscriptDeltaEvent {
     /// The partial transcript of the audio response.
     pub delta: String,
@@ -220,7 +222,7 @@ pub struct ResponseAudioTranscriptDeltaEvent {
 }
 
 /// Emitted when the full audio transcript is completed.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct ResponseAudioTranscriptDoneEvent {
     /// The sequence number of this event.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -304,7 +306,7 @@ pub struct ResponseContentPartDoneEvent {
     pub part: OutputContent,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct ResponseTextDeltaEvent {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sequence_number: Option<u64>,
@@ -316,7 +318,7 @@ pub struct ResponseTextDeltaEvent {
     pub logprobs: Option<Vec<ResponseLogProb>>,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct ResponseTextDoneEvent {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sequence_number: Option<u64>,
@@ -327,7 +329,7 @@ pub struct ResponseTextDoneEvent {
     pub logprobs: Option<Vec<ResponseLogProb>>,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct ResponseRefusalDeltaEvent {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sequence_number: Option<u64>,
@@ -337,7 +339,7 @@ pub struct ResponseRefusalDeltaEvent {
     pub delta: String,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct ResponseRefusalDoneEvent {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sequence_number: Option<u64>,
@@ -347,7 +349,7 @@ pub struct ResponseRefusalDoneEvent {
     pub refusal: String,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct ResponseFunctionCallArgumentsDeltaEvent {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sequence_number: Option<u64>,
@@ -356,7 +358,7 @@ pub struct ResponseFunctionCallArgumentsDeltaEvent {
     pub delta: String,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct ResponseFunctionCallArgumentsDoneEvent {
     /// <https://github.com/64bit/async-openai/issues/472>
     pub name: Option<String>,
@@ -367,7 +369,7 @@ pub struct ResponseFunctionCallArgumentsDoneEvent {
     pub arguments: String,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct ResponseFileSearchCallInProgressEvent {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sequence_number: Option<u64>,
@@ -375,7 +377,7 @@ pub struct ResponseFileSearchCallInProgressEvent {
     pub item_id: String,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct ResponseFileSearchCallSearchingEvent {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sequence_number: Option<u64>,
@@ -383,7 +385,7 @@ pub struct ResponseFileSearchCallSearchingEvent {
     pub item_id: String,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct ResponseFileSearchCallCompletedEvent {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sequence_number: Option<u64>,
@@ -391,7 +393,7 @@ pub struct ResponseFileSearchCallCompletedEvent {
     pub item_id: String,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct ResponseWebSearchCallInProgressEvent {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sequence_number: Option<u64>,
@@ -399,7 +401,7 @@ pub struct ResponseWebSearchCallInProgressEvent {
     pub item_id: String,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct ResponseWebSearchCallSearchingEvent {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sequence_number: Option<u64>,
@@ -407,7 +409,7 @@ pub struct ResponseWebSearchCallSearchingEvent {
     pub item_id: String,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct ResponseWebSearchCallCompletedEvent {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sequence_number: Option<u64>,
@@ -441,7 +443,7 @@ pub struct ResponseReasoningSummaryPartDoneEvent {
     pub status: Option<String>,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct ResponseReasoningSummaryTextDeltaEvent {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sequence_number: Option<u64>,
@@ -452,7 +454,7 @@ pub struct ResponseReasoningSummaryTextDeltaEvent {
     pub delta: String,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct ResponseReasoningSummaryTextDoneEvent {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sequence_number: Option<u64>,
@@ -463,7 +465,7 @@ pub struct ResponseReasoningSummaryTextDoneEvent {
     pub text: String,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct ResponseReasoningTextDeltaEvent {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sequence_number: Option<u64>,
@@ -473,7 +475,7 @@ pub struct ResponseReasoningTextDeltaEvent {
     pub delta: String,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct ResponseReasoningTextDoneEvent {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sequence_number: Option<u64>,
@@ -483,7 +485,7 @@ pub struct ResponseReasoningTextDoneEvent {
     pub text: String,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct ResponseImageGenCallCompletedEvent {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sequence_number: Option<u64>,
@@ -491,7 +493,7 @@ pub struct ResponseImageGenCallCompletedEvent {
     pub item_id: String,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct ResponseImageGenCallGeneratingEvent {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sequence_number: Option<u64>,
@@ -499,7 +501,7 @@ pub struct ResponseImageGenCallGeneratingEvent {
     pub item_id: String,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct ResponseImageGenCallInProgressEvent {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sequence_number: Option<u64>,
@@ -507,7 +509,7 @@ pub struct ResponseImageGenCallInProgressEvent {
     pub item_id: String,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct ResponseImageGenCallPartialImageEvent {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sequence_number: Option<u64>,
@@ -532,7 +534,7 @@ pub struct ResponseImageGenCallPartialImageEvent {
     pub output_format: Option<String>,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct ResponseMCPCallArgumentsDeltaEvent {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sequence_number: Option<u64>,
@@ -541,7 +543,7 @@ pub struct ResponseMCPCallArgumentsDeltaEvent {
     pub delta: String,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct ResponseMCPCallArgumentsDoneEvent {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sequence_number: Option<u64>,
@@ -550,7 +552,7 @@ pub struct ResponseMCPCallArgumentsDoneEvent {
     pub arguments: String,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct ResponseMCPCallCompletedEvent {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sequence_number: Option<u64>,
@@ -558,7 +560,7 @@ pub struct ResponseMCPCallCompletedEvent {
     pub item_id: String,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct ResponseMCPCallFailedEvent {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sequence_number: Option<u64>,
@@ -566,7 +568,7 @@ pub struct ResponseMCPCallFailedEvent {
     pub item_id: String,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct ResponseMCPCallInProgressEvent {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sequence_number: Option<u64>,
@@ -574,7 +576,7 @@ pub struct ResponseMCPCallInProgressEvent {
     pub item_id: String,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct ResponseMCPListToolsCompletedEvent {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sequence_number: Option<u64>,
@@ -582,7 +584,7 @@ pub struct ResponseMCPListToolsCompletedEvent {
     pub item_id: String,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct ResponseMCPListToolsFailedEvent {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sequence_number: Option<u64>,
@@ -590,7 +592,7 @@ pub struct ResponseMCPListToolsFailedEvent {
     pub item_id: String,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct ResponseMCPListToolsInProgressEvent {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sequence_number: Option<u64>,
@@ -598,7 +600,7 @@ pub struct ResponseMCPListToolsInProgressEvent {
     pub item_id: String,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct ResponseCodeInterpreterCallInProgressEvent {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sequence_number: Option<u64>,
@@ -606,7 +608,7 @@ pub struct ResponseCodeInterpreterCallInProgressEvent {
     pub item_id: String,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct ResponseCodeInterpreterCallInterpretingEvent {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sequence_number: Option<u64>,
@@ -614,7 +616,7 @@ pub struct ResponseCodeInterpreterCallInterpretingEvent {
     pub item_id: String,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct ResponseCodeInterpreterCallCompletedEvent {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sequence_number: Option<u64>,
@@ -622,7 +624,7 @@ pub struct ResponseCodeInterpreterCallCompletedEvent {
     pub item_id: String,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct ResponseCodeInterpreterCallCodeDeltaEvent {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sequence_number: Option<u64>,
@@ -631,7 +633,7 @@ pub struct ResponseCodeInterpreterCallCodeDeltaEvent {
     pub delta: String,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct ResponseCodeInterpreterCallCodeDoneEvent {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sequence_number: Option<u64>,
@@ -640,7 +642,7 @@ pub struct ResponseCodeInterpreterCallCodeDoneEvent {
     pub code: String,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct ResponseOutputTextAnnotationAddedEvent {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sequence_number: Option<u64>,
@@ -658,7 +660,7 @@ pub struct ResponseQueuedEvent {
     pub response: Response,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct ResponseCustomToolCallInputDeltaEvent {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sequence_number: Option<u64>,
@@ -667,7 +669,7 @@ pub struct ResponseCustomToolCallInputDeltaEvent {
     pub delta: String,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct ResponseCustomToolCallInputDoneEvent {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sequence_number: Option<u64>,
@@ -676,7 +678,7 @@ pub struct ResponseCustomToolCallInputDoneEvent {
     pub input: String,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct ResponseErrorEvent {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sequence_number: Option<u64>,
@@ -686,7 +688,7 @@ pub struct ResponseErrorEvent {
 }
 
 /// A streaming event that indicated a shell command was added to a tool call.
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Default)]
 pub struct ResponseShellCallCommandAddedStreamingEvent {
     /// The sequence number of the event that was emitted.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -700,7 +702,7 @@ pub struct ResponseShellCallCommandAddedStreamingEvent {
 }
 
 /// A streaming event that indicated a shell command was incrementally updated.
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Default)]
 pub struct ResponseShellCallCommandDeltaStreamingEvent {
     /// The sequence number of the event that was emitted.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -717,7 +719,7 @@ pub struct ResponseShellCallCommandDeltaStreamingEvent {
 }
 
 /// A streaming event that indicated a shell command was completed.
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Default)]
 pub struct ResponseShellCallCommandDoneStreamingEvent {
     /// The sequence number of the event that was emitted.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -731,7 +733,7 @@ pub struct ResponseShellCallCommandDoneStreamingEvent {
 }
 
 /// A streaming event that indicated shell call output was incrementally added.
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Default)]
 pub struct ResponseShellCallOutputContentDeltaStreamingEvent {
     /// The sequence number of the event that was emitted.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -747,7 +749,7 @@ pub struct ResponseShellCallOutputContentDeltaStreamingEvent {
 }
 
 /// A streaming event that indicated shell call output was completed.
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Default)]
 pub struct ResponseShellCallOutputContentDoneStreamingEvent {
     /// The sequence number of the event that was emitted.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -763,7 +765,7 @@ pub struct ResponseShellCallOutputContentDoneStreamingEvent {
 }
 
 /// A delta of stdout/stderr emitted while a shell call was running.
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Default)]
 pub struct ShellCallOutputDelta {
     /// The stdout delta that was emitted.
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -771,6 +773,14 @@ pub struct ShellCallOutputDelta {
     /// The stderr delta that was emitted.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub stderr: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Default)]
+pub struct ResponseCompactionCompactingEvent {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub sequence_number: Option<u64>,
+    pub output_index: u64,
+    pub item_id: String,
 }
 
 /// Stream of response events
@@ -794,6 +804,7 @@ macro_rules! impl_event_type {
 // Apply macro for each event struct type in this file.
 #[cfg(feature = "_api")]
 impl_event_type! {
+    ResponseCompactionCompactingEvent => "response.compaction.compacting",
     ResponseAudioDeltaEvent => "response.audio.delta",
     ResponseAudioDoneEvent => "response.audio.done",
     ResponseAudioTranscriptDeltaEvent => "response.audio.transcript.delta",
@@ -858,6 +869,7 @@ impl_event_type! {
 impl crate::traits::EventType for ResponseStreamEvent {
     fn event_type(&self) -> &'static str {
         match self {
+            Self::CompactionCompacting(event) => event.event_type(),
             Self::ResponseAudioDelta(event) => event.event_type(),
             Self::ResponseAudioDone(event) => event.event_type(),
             Self::ResponseAudioTranscriptDelta(event) => event.event_type(),

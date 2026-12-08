@@ -1,7 +1,8 @@
+#![allow(deprecated)]
 use serde::{Deserialize, Serialize};
 
 /// Sent when a batch API request has been cancelled.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct WebhookBatchCancelled {
     /// The Unix timestamp (in seconds) of when the batch API request was cancelled.
     pub created_at: u64,
@@ -18,7 +19,7 @@ pub struct WebhookBatchCancelled {
 }
 
 /// Sent when a batch API request has been completed.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct WebhookBatchCompleted {
     /// The Unix timestamp (in seconds) of when the batch API request was completed.
     pub created_at: u64,
@@ -35,7 +36,7 @@ pub struct WebhookBatchCompleted {
 }
 
 /// Sent when a batch API request has expired.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct WebhookBatchExpired {
     /// The Unix timestamp (in seconds) of when the batch API request expired.
     pub created_at: u64,
@@ -52,7 +53,7 @@ pub struct WebhookBatchExpired {
 }
 
 /// Sent when a batch API request has failed.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct WebhookBatchFailed {
     /// The Unix timestamp (in seconds) of when the batch API request failed.
     pub created_at: u64,
@@ -69,14 +70,14 @@ pub struct WebhookBatchFailed {
 }
 
 /// Data payload for batch webhook events.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct WebhookBatchData {
     /// The unique ID of the batch API request.
     pub id: String,
 }
 
 /// Sent when an eval run has been canceled.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct WebhookEvalRunCanceled {
     /// The Unix timestamp (in seconds) of when the eval run was canceled.
     pub created_at: u64,
@@ -93,7 +94,7 @@ pub struct WebhookEvalRunCanceled {
 }
 
 /// Sent when an eval run has failed.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct WebhookEvalRunFailed {
     /// The Unix timestamp (in seconds) of when the eval run failed.
     pub created_at: u64,
@@ -110,7 +111,7 @@ pub struct WebhookEvalRunFailed {
 }
 
 /// Sent when an eval run has succeeded.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct WebhookEvalRunSucceeded {
     /// The Unix timestamp (in seconds) of when the eval run succeeded.
     pub created_at: u64,
@@ -127,14 +128,14 @@ pub struct WebhookEvalRunSucceeded {
 }
 
 /// Data payload for eval run webhook events.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct WebhookEvalRunData {
     /// The unique ID of the eval run.
     pub id: String,
 }
 
 /// Sent when a fine-tuning job has been cancelled.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct WebhookFineTuningJobCancelled {
     /// The Unix timestamp (in seconds) of when the fine-tuning job was cancelled.
     pub created_at: u64,
@@ -151,7 +152,7 @@ pub struct WebhookFineTuningJobCancelled {
 }
 
 /// Sent when a fine-tuning job has failed.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct WebhookFineTuningJobFailed {
     /// The Unix timestamp (in seconds) of when the fine-tuning job failed.
     pub created_at: u64,
@@ -168,7 +169,7 @@ pub struct WebhookFineTuningJobFailed {
 }
 
 /// Sent when a fine-tuning job has succeeded.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct WebhookFineTuningJobSucceeded {
     /// The Unix timestamp (in seconds) of when the fine-tuning job succeeded.
     pub created_at: u64,
@@ -185,7 +186,7 @@ pub struct WebhookFineTuningJobSucceeded {
 }
 
 /// Data payload for fine-tuning job webhook events.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct WebhookFineTuningJobData {
     /// The unique ID of the fine-tuning job.
     pub id: String,
@@ -194,7 +195,7 @@ pub struct WebhookFineTuningJobData {
 // EventType and EventId implementations for fine-tuning job events
 
 /// Sent when Realtime API receives an incoming SIP call.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct WebhookRealtimeCallIncoming {
     /// The Unix timestamp (in seconds) of when the model response was completed.
     pub created_at: u64,
@@ -211,7 +212,7 @@ pub struct WebhookRealtimeCallIncoming {
 }
 
 /// Data payload for realtime call webhook events.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct WebhookRealtimeCallData {
     /// The unique ID of this call.
     pub call_id: String,
@@ -220,10 +221,14 @@ pub struct WebhookRealtimeCallData {
     /// Retained names, values, repeated entries, and order are preserved.
     /// Treat these values as untrusted call metadata.
     pub sip_headers: Vec<SipHeader>,
+
+    /// Media security for the SIP call (rtp or srtp; additional values may be added).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sip_media_security: Option<String>,
 }
 
 /// A header from the SIP Invite.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct SipHeader {
     /// Name of the SIP Header.
     pub name: String,
@@ -233,7 +238,7 @@ pub struct SipHeader {
 }
 
 /// Sent when a background response has been cancelled.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct WebhookResponseCancelled {
     /// The Unix timestamp (in seconds) of when the model response was cancelled.
     pub created_at: u64,
@@ -250,7 +255,7 @@ pub struct WebhookResponseCancelled {
 }
 
 /// Sent when a background response has been completed.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct WebhookResponseCompleted {
     /// The Unix timestamp (in seconds) of when the model response was completed.
     pub created_at: u64,
@@ -267,7 +272,7 @@ pub struct WebhookResponseCompleted {
 }
 
 /// Sent when a background response has failed.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct WebhookResponseFailed {
     /// The Unix timestamp (in seconds) of when the model response failed.
     pub created_at: u64,
@@ -284,7 +289,7 @@ pub struct WebhookResponseFailed {
 }
 
 /// Sent when a background response has been interrupted.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct WebhookResponseIncomplete {
     /// The Unix timestamp (in seconds) of when the model response was interrupted.
     pub created_at: u64,
@@ -301,7 +306,7 @@ pub struct WebhookResponseIncomplete {
 }
 
 /// Data payload for response webhook events.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct WebhookResponseData {
     /// The unique ID of the model response.
     pub id: String,
@@ -310,7 +315,44 @@ pub struct WebhookResponseData {
 /// Sent when an incoming API SIP session is available for Live acceptance. The
 /// same pending session can also emit `realtime.call.incoming`; the first
 /// successful Realtime or Live accept endpoint selects the runtime surface.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
+pub struct WebhookLiveTransportIncoming {
+    /// The Unix timestamp (in seconds) of when the event was created.
+    pub created_at: u64,
+    /// The unique ID of the event.
+    pub id: String,
+    /// Event data payload.
+    pub data: WebhookLiveTransportIncomingData,
+    /// The object of the event. Always `event`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub object: Option<String>,
+}
+
+/// Data payload for an incoming Live transport.
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
+pub struct WebhookLiveTransportIncomingData {
+    /// The incoming transport type. Always `sip`.
+    pub r#type: String,
+    /// The `live_...` ID of the pending SIP session. Forward this value
+    /// unchanged when accepting or rejecting the call through the Live API.
+    pub session_id: String,
+    /// Headers from the SIP INVITE, excluding SIP authorization headers.
+    /// Retained names, values, repeated entries, and order are preserved.
+    /// Treat these values as untrusted call metadata.
+    pub sip_headers: Vec<SipHeader>,
+    /// Media protection selected on the SIP leg during SDP negotiation. `srtp`
+    /// indicates SRTP; `rtp` indicates unencrypted RTP. Omitted when unknown.
+    /// This does not describe SIP signaling security or confirm that media has
+    /// flowed. Clients should handle unrecognized values as unknown.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sip_media_security: Option<String>,
+}
+
+/// Sent when an incoming API SIP session is available for Live acceptance. The
+/// same pending session can also emit `realtime.call.incoming`; the first
+/// successful Realtime or Live accept endpoint selects the runtime surface.
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
+#[deprecated(note = "Use live.transport.incoming instead.")]
 pub struct WebhookLiveCallIncoming {
     /// The Unix timestamp (in seconds) of when the event was created.
     pub created_at: u64,
@@ -324,7 +366,7 @@ pub struct WebhookLiveCallIncoming {
 }
 
 /// Event data payload.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct WebhookLiveCallIncomingData {
     /// The `live_...` ID of the pending SIP session. Forward this value
     /// unchanged when accepting or rejecting the call through the Live API.
@@ -333,10 +375,13 @@ pub struct WebhookLiveCallIncomingData {
     /// Retained names, values, repeated entries, and order are preserved.
     /// Treat these values as untrusted call metadata.
     pub sip_headers: Vec<WebhookLiveCallIncomingDataSipHeadersItem>,
+    /// Media security for the SIP call (rtp or srtp; additional values may be added).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sip_media_security: Option<String>,
 }
 
 /// A header from the SIP Invite.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct WebhookLiveCallIncomingDataSipHeadersItem {
     /// Name of the SIP Header.
     pub name: String,
@@ -345,7 +390,7 @@ pub struct WebhookLiveCallIncomingDataSipHeadersItem {
 }
 
 /// Sent when an approved safety alert is available for an API project.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct WebhookSafetyAlertCreated {
     /// The unique ID of the webhook event.
     pub id: String,
@@ -356,7 +401,7 @@ pub struct WebhookSafetyAlertCreated {
     pub data: WebhookSafetyAlertCreatedData,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct WebhookSafetyAlertCreatedData {
     /// The safety alert ID to pass to `GET /v1/safety/alerts/{id}`.
     pub id: String,
@@ -370,7 +415,7 @@ pub enum WebhookSafetyAlertCreatedType {
 }
 
 /// Sent when an approved safety alert is available for an enterprise workspace.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct WebhookSafetyOrgAlertCreated {
     /// The unique ID of the webhook event.
     pub id: String,
@@ -381,9 +426,47 @@ pub struct WebhookSafetyOrgAlertCreated {
     pub data: WebhookSafetyOrgAlertCreatedData,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct WebhookSafetyOrgAlertCreatedData {
     /// The safety alert ID to pass to `GET /v1/safety/alerts/{id}`.
+    pub id: String,
+}
+
+/// Sent when a warning is issued for a safety identifier in your organization.
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+pub struct WebhookSafetyWarningIssued {
+    /// The unique ID of the webhook event.
+    pub id: String,
+    /// The object of the event. Always `event`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub object: Option<String>,
+    /// The Unix timestamp in seconds when the event was created.
+    pub created_at: u64,
+    pub data: WebhookSafetyWarningIssuedData,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Default)]
+pub struct WebhookSafetyWarningIssuedData {
+    /// The safety case ID to pass to `GET /v1/safety/cases/{id}`.
+    pub id: String,
+}
+
+/// Sent when a deactivation is issued for a safety identifier in your organization.
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+pub struct WebhookSafetyDeactivationIssued {
+    /// The unique ID of the webhook event.
+    pub id: String,
+    /// The object of the event. Always `event`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub object: Option<String>,
+    /// The Unix timestamp in seconds when the event was created.
+    pub created_at: u64,
+    pub data: WebhookSafetyDeactivationIssuedData,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Default)]
+pub struct WebhookSafetyDeactivationIssuedData {
+    /// The safety case ID to pass to `GET /v1/safety/cases/{id}`.
     pub id: String,
 }
 
@@ -438,13 +521,23 @@ pub enum WebhookEvent {
     ResponseIncomplete(WebhookResponseIncomplete),
 
     #[serde(rename = "live.call.incoming")]
+    #[deprecated(note = "Use live.transport.incoming instead.")]
     WebhookLiveCallIncoming(WebhookLiveCallIncoming),
+
+    #[serde(rename = "live.transport.incoming")]
+    WebhookLiveTransportIncoming(WebhookLiveTransportIncoming),
 
     #[serde(rename = "safety.alert.created")]
     WebhookSafetyAlertCreated(WebhookSafetyAlertCreated),
 
     #[serde(rename = "safety.org_alert.created")]
     WebhookSafetyOrgAlertCreated(WebhookSafetyOrgAlertCreated),
+
+    #[serde(rename = "safety.warning_issued")]
+    WebhookSafetyWarningIssued(WebhookSafetyWarningIssued),
+
+    #[serde(rename = "safety.deactivation_issued")]
+    WebhookSafetyDeactivationIssued(WebhookSafetyDeactivationIssued),
 }
 
 // Implement EventType trait for all event types in this file
@@ -476,7 +569,10 @@ macro_rules! impl_event_id {
 // Use the macro to implement EventType for all webhook event structs
 #[cfg(feature = "_api")]
 impl_event_type! {
+    WebhookSafetyDeactivationIssued => "safety.deactivation_issued",
+    WebhookSafetyWarningIssued => "safety.warning_issued",
     WebhookLiveCallIncoming => "live.call.incoming",
+    WebhookLiveTransportIncoming => "live.transport.incoming",
     WebhookSafetyAlertCreated => "safety.alert.created",
     WebhookSafetyOrgAlertCreated => "safety.org_alert.created",
     WebhookBatchCancelled => "batch.cancelled",
@@ -499,7 +595,10 @@ impl_event_type! {
 // Use the macro to implement EventId for all webhook event structs
 #[cfg(feature = "_api")]
 impl_event_id! {
+    WebhookSafetyDeactivationIssued,
+    WebhookSafetyWarningIssued,
     WebhookLiveCallIncoming,
+    WebhookLiveTransportIncoming,
     WebhookSafetyAlertCreated,
     WebhookSafetyOrgAlertCreated,
     WebhookBatchCancelled,
@@ -524,7 +623,10 @@ impl_event_id! {
 impl crate::traits::EventType for WebhookEvent {
     fn event_type(&self) -> &'static str {
         match self {
+            Self::WebhookSafetyWarningIssued(e) => e.event_type(),
+            Self::WebhookSafetyDeactivationIssued(e) => e.event_type(),
             Self::WebhookLiveCallIncoming(e) => e.event_type(),
+            Self::WebhookLiveTransportIncoming(e) => e.event_type(),
             Self::WebhookSafetyAlertCreated(e) => e.event_type(),
             Self::WebhookSafetyOrgAlertCreated(e) => e.event_type(),
             Self::BatchCancelled(e) => e.event_type(),
@@ -550,7 +652,10 @@ impl crate::traits::EventType for WebhookEvent {
 impl crate::traits::EventId for WebhookEvent {
     fn event_id(&self) -> &str {
         match self {
+            Self::WebhookSafetyWarningIssued(e) => e.event_id(),
+            Self::WebhookSafetyDeactivationIssued(e) => e.event_id(),
             Self::WebhookLiveCallIncoming(e) => e.event_id(),
+            Self::WebhookLiveTransportIncoming(e) => e.event_id(),
             Self::WebhookSafetyAlertCreated(e) => e.event_id(),
             Self::WebhookSafetyOrgAlertCreated(e) => e.event_id(),
             Self::BatchCancelled(e) => e.event_id(),
@@ -576,7 +681,10 @@ impl WebhookEvent {
     /// Get the timestamp when the event was created
     pub fn created_at(&self) -> u64 {
         match self {
+            Self::WebhookSafetyWarningIssued(e) => e.created_at,
+            Self::WebhookSafetyDeactivationIssued(e) => e.created_at,
             Self::WebhookLiveCallIncoming(e) => e.created_at,
+            Self::WebhookLiveTransportIncoming(e) => e.created_at,
             Self::WebhookSafetyAlertCreated(e) => e.created_at,
             Self::WebhookSafetyOrgAlertCreated(e) => e.created_at,
             Self::BatchCancelled(w) => w.created_at,

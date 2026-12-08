@@ -1,6 +1,8 @@
 mod api;
 mod chat_;
 mod impls;
+#[cfg(feature = "openapi")]
+mod schema;
 
 pub use api::*;
 pub use chat_::*;
@@ -25,3 +27,5 @@ pub use crate::types::shared::{
     ModerationPolicyParam, ModerationResultBody, PromptCacheModeEnum, PromptCacheOptionsParam,
     PromptCacheTTLEnum,
 };
+
+pub use crate::types::shared::PromptCacheBreakpointTTLEnum;

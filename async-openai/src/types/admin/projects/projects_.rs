@@ -3,7 +3,7 @@ use derive_builder::Builder;
 use serde::{Deserialize, Serialize};
 
 /// Represents an individual project.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct Project {
     /// The identifier, which can be referenced in API endpoints
     pub id: String,
@@ -26,7 +26,7 @@ pub struct Project {
 }
 
 /// A list of Project objects.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct ProjectListResponse {
     pub object: String,
     pub data: Vec<Project>,
@@ -36,7 +36,7 @@ pub struct ProjectListResponse {
 }
 
 /// The project create request payload.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Builder)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Builder, Default)]
 #[builder(name = "ProjectCreateRequestArgs")]
 #[builder(pattern = "mutable")]
 #[builder(setter(into, strip_option))]
@@ -86,7 +86,7 @@ pub struct ProjectUpdateRequest {
 }
 
 /// Details about a group's membership in a project.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct ProjectGroup {
     /// The object type, which is always `project.group`.
     pub object: String,
@@ -103,7 +103,7 @@ pub struct ProjectGroup {
 }
 
 /// Paginated list of groups that have access to a project.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct ProjectGroupListResource {
     /// The object type, which is always `list`.
     pub object: String,
@@ -116,7 +116,7 @@ pub struct ProjectGroupListResource {
 }
 
 /// Confirmation payload returned after removing a group from a project.
-#[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Default)]
 pub struct ProjectGroupDeletedResource {
     /// The object type, which is always `project.group.deleted`.
     pub object: String,
@@ -125,7 +125,7 @@ pub struct ProjectGroupDeletedResource {
 }
 
 /// Request payload for granting a group access to a project.
-#[derive(Debug, Serialize, Deserialize, Builder, Clone, PartialEq)]
+#[derive(Debug, Serialize, Deserialize, Builder, Clone, PartialEq, Default)]
 #[builder(name = "InviteProjectGroupRequestArgs")]
 #[builder(pattern = "mutable")]
 #[builder(setter(into, strip_option))]
@@ -139,13 +139,13 @@ pub struct InviteProjectGroupBody {
 }
 
 /// Permission state for a single hosted tool on a project.
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Default)]
 pub struct HostedToolPermission {
     /// Whether the hosted tool is enabled for the project.
     pub enabled: bool,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Default)]
 pub struct HostedToolPermissionUpdate {
     /// Whether to enable the hosted tool for the project.
     pub enabled: bool,
@@ -162,23 +162,18 @@ pub struct ProjectDataRetention {
 
 /// The configured project data retention type.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[serde(rename_all = "snake_case")]
 pub enum ProjectDataRetentionType {
-    #[serde(rename = "organization_default")]
     OrganizationDefault,
-    #[serde(rename = "none")]
     None,
-    #[serde(rename = "zero_data_retention")]
     ZeroDataRetention,
-    #[serde(rename = "modified_abuse_monitoring")]
     ModifiedAbuseMonitoring,
-    #[serde(rename = "enhanced_zero_data_retention")]
     EnhancedZeroDataRetention,
-    #[serde(rename = "enhanced_modified_abuse_monitoring")]
     EnhancedModifiedAbuseMonitoring,
 }
 
 /// Represents hosted tool permissions for a project.
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Default)]
 pub struct ProjectHostedToolPermissions {
     pub file_search: HostedToolPermission,
     pub web_search: HostedToolPermission,
@@ -187,7 +182,7 @@ pub struct ProjectHostedToolPermissions {
     pub code_interpreter: HostedToolPermission,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Default)]
 pub struct ProjectHostedToolPermissionsUpdateRequest {
     /// The file search permission update.
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -218,7 +213,7 @@ pub struct ProjectModelPermissions {
 }
 
 /// Confirmation payload returned after deleting project model permissions.
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Default)]
 pub struct ProjectModelPermissionsDeleteResponse {
     /// The object type, which is always `project.model_permissions.deleted`.
     pub object: String,
@@ -228,10 +223,9 @@ pub struct ProjectModelPermissionsDeleteResponse {
 
 /// Whether the project uses an allowlist or a denylist.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[serde(rename_all = "snake_case")]
 pub enum ProjectModelPermissionsMode {
-    #[serde(rename = "allow_list")]
     AllowList,
-    #[serde(rename = "deny_list")]
     DenyList,
 }
 
@@ -267,7 +261,7 @@ pub enum ProjectSpendAlertCurrency {
 }
 
 /// Confirmation payload returned after deleting a project spend alert.
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Default)]
 pub struct ProjectSpendAlertDeletedResource {
     /// The deleted spend alert ID.
     pub id: String,
@@ -279,13 +273,13 @@ pub struct ProjectSpendAlertDeletedResource {
 
 /// The time interval for evaluating spend against the threshold.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[serde(rename_all = "lowercase")]
 pub enum ProjectSpendAlertInterval {
-    #[serde(rename = "month")]
     Month,
 }
 
 /// Paginated list of project spend alerts.
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Default)]
 pub struct ProjectSpendAlertListResource {
     /// Always `list`.
     pub object: String,
@@ -302,7 +296,7 @@ pub struct ProjectSpendAlertListResource {
 }
 
 /// Confirmation payload returned after deleting a project hard spend limit.
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Default)]
 pub struct ProjectSpendLimitDeletedResource {
     /// The object type, which is always `project.spend_limit.deleted`.
     pub object: String,
@@ -351,6 +345,12 @@ pub enum PublicProjectResidency {
     AESTORAGE,
     #[serde(rename = "AE_STORAGE_PROCESSING")]
     AESTORAGEPROCESSING,
+    #[serde(rename = "JP_STORAGE_PROCESSING")]
+    JPSTORAGEPROCESSING,
+    #[serde(rename = "IN_STORAGE_PROCESSING")]
+    INSTORAGEPROCESSING,
+    #[serde(rename = "AU_STORAGE_PROCESSING")]
+    AUSTORAGEPROCESSING,
 }
 
 /// Parameters for updating project data retention controls.
@@ -380,7 +380,7 @@ pub enum UpdateProjectSpendLimitBodyCurrency {
 
 /// The time interval for evaluating spend against the threshold. Currently, only `month` is supported.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[serde(rename_all = "lowercase")]
 pub enum UpdateProjectSpendLimitBodyInterval {
-    #[serde(rename = "month")]
     Month,
 }

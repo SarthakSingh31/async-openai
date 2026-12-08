@@ -1,6 +1,6 @@
 [package]
 name = "async-openai"
-version = "0.42.0"
+version = "0.43.0"
 authors = ["Himanshu Neema"]
 categories = ["api-bindings", "web-programming", "asynchronous"]
 keywords = ["openai", "async", "openapi", "ai"]
@@ -13,6 +13,8 @@ homepage = "https://github.com/64bit/async-openai"
 repository = "https://github.com/64bit/async-openai"
 
 [features]
+# Schema metadata for chat/completion types; does not enable the HTTP client.
+openapi = ["dep:utoipa"]
 default = ["rustls"]
 # Enable rustls for TLS support (uses rustls-platform-verifier for roots in reqwest 0.13)
 rustls = ["dep:reqwest", "reqwest/rustls"]
@@ -30,6 +32,7 @@ responses = ["response-types", "_api"]
 webhook = ["webhook-types", "dep:base64", "dep:thiserror", "dep:hmac", "dep:sha2", "dep:hex"]
 # start - Platform APIs
 audio = ["audio-types", "_api"]
+decisions = ["decision-types", "_api"]
 safety = ["safety-types", "_api"]
 content-provenance-checks = ["content-provenance-checks-types", "_api"]
 video = ["video-types", "_api"]
@@ -58,6 +61,7 @@ middleware = ["dep:tower", "_api"]
 response-types = ["dep:derive_builder"]
 webhook-types = ["dep:derive_builder"]
 audio-types = ["dep:derive_builder", "dep:bytes"]
+decision-types = ["dep:derive_builder"]
 safety-types = []
 content-provenance-checks-types = ["dep:bytes"]
 video-types = ["dep:derive_builder", "dep:bytes"]
@@ -82,6 +86,7 @@ completion-types = ["dep:derive_builder", "chat-completion-types" ]
 
 # Enable all types
 types = [
+    "decision-types",
     "safety-types",
     "content-provenance-checks-types",
     "response-types",
@@ -110,6 +115,7 @@ types = [
 
 # Enable all features
 full = [
+    "decisions",
     "safety",
     "content-provenance-checks",
     "responses",
@@ -160,6 +166,7 @@ _api = [
 
 
 [dependencies]
+utoipa = { version = "5.5.0", optional = true }
 # Core dependencies - always needed for types
 serde = { version = "1", features = ["derive", "rc"] }
 serde_json = "1"
@@ -203,9 +210,14 @@ tokio-tungstenite = { version = "0.28", optional = true, default-features = fals
 getrandom = { version = "0.3", features = ["wasm_js"] }
 
 [dev-dependencies]
+jsonschema = { version = "0.64", default-features = false }
 http = "1"
 tokio-test = "0.4"
 serde_json = "1"
+
+[[test]]
+name = "openapi"
+required-features = ["openapi", "chat-completion-types", "completion-types"]
 
 [[test]]
 name = "bring_your_own_type"

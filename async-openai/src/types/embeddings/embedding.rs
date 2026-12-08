@@ -57,22 +57,24 @@ pub struct CreateEmbeddingRequest {
 }
 
 /// Represents an embedding vector returned by embedding endpoint.
-#[derive(Debug, Deserialize, Serialize, Clone, PartialEq)]
+#[derive(Debug, Deserialize, Serialize, Clone, PartialEq, Default)]
 pub struct Embedding {
     /// The index of the embedding in the list of embeddings.
     pub index: u32,
     /// The object type, which is always "embedding".
     pub object: String,
-    /// The embedding vector, which is a list of floats. The length of vector
-    /// depends on the model as listed in the [embedding guide](https://platform.openai.com/docs/guides/embeddings).
+    /// The embedding vector, returned as a list of floats when `encoding_format` is `float` (the default),
+    /// or as a base64-encoded string when `encoding_format` is `base64`. The length of the vector depends
+    /// on the model as listed in the [embedding
+    /// guide](https://developers.openai.com/api/docs/guides/embeddings).
     pub embedding: Vec<f32>,
 }
 
-#[derive(Debug, Deserialize, Serialize, Clone, PartialEq)]
+#[derive(Debug, Deserialize, Serialize, Clone, PartialEq, Default)]
 pub struct Base64EmbeddingVector(pub String);
 
 /// Represents an base64-encoded embedding vector returned by embedding endpoint.
-#[derive(Debug, Deserialize, Serialize, Clone, PartialEq)]
+#[derive(Debug, Deserialize, Serialize, Clone, PartialEq, Default)]
 pub struct Base64Embedding {
     /// The index of the embedding in the list of embeddings.
     pub index: u32,
@@ -82,7 +84,7 @@ pub struct Base64Embedding {
     pub embedding: Base64EmbeddingVector,
 }
 
-#[derive(Debug, Deserialize, Serialize, Clone, PartialEq)]
+#[derive(Debug, Deserialize, Serialize, Clone, PartialEq, Default)]
 pub struct EmbeddingUsage {
     /// The number of tokens used by the prompt.
     pub prompt_tokens: u32,
@@ -90,7 +92,7 @@ pub struct EmbeddingUsage {
     pub total_tokens: u32,
 }
 
-#[derive(Debug, Deserialize, Clone, PartialEq, Serialize)]
+#[derive(Debug, Deserialize, Clone, PartialEq, Serialize, Default)]
 pub struct CreateEmbeddingResponse {
     pub object: String,
     /// The name of the model used to generate the embedding.
@@ -101,7 +103,7 @@ pub struct CreateEmbeddingResponse {
     pub usage: EmbeddingUsage,
 }
 
-#[derive(Debug, Deserialize, Clone, PartialEq, Serialize)]
+#[derive(Debug, Deserialize, Clone, PartialEq, Serialize, Default)]
 pub struct CreateBase64EmbeddingResponse {
     pub object: String,
     /// The name of the model used to generate the embedding.
